@@ -1,6 +1,23 @@
 # Ankiki
 
+> 轻量、好看的背单词应用。能直接导入 Anki 词书、同步 Anki 里的背诵进度，用 FSRS-5 算法安排复习。安装包小，启动快。
+
+![macOS | Windows | iOS](https://img.shields.io/badge/macOS%20%7C%20Windows%20%7C%20iOS-app-555) ![Tauri 2](https://img.shields.io/badge/Tauri-2-24C8DB) ![Rust](https://img.shields.io/badge/core-Rust-B7410E) ![FSRS-5](https://img.shields.io/badge/scheduler-FSRS--5-8A6FDF)
+
+**English:** A lightweight, good-looking vocabulary app compatible with Anki. Import `.apkg` / `.colpkg` decks (including the newer zstd + protobuf format), sync review progress from your local Anki, and review with the FSRS-5 scheduler. Built with Tauri 2 for a small, fast app on macOS, Windows and (experimentally) iPhone.
+
+<!-- 截图占位：放一张学习界面和一张统计页截图到 docs/ 后取消下面两行注释 -->
+<!-- ![学习界面](docs/study.png) -->
+<!-- ![学习统计](docs/stats.png) -->
+
 一个仿照 Anki 的**轻量、好看**的背单词应用。基于 [Tauri 2](https://v2.tauri.app/)（Rust + 系统 WebView），安装包体积小、启动快，不会卡顿。
+
+## 技术亮点
+
+- **完整兼容 Anki 词书**：解析 Anki 2.0、2.1 和 2.1.50+ 新格式（zstd 压缩 + protobuf），保留卡片模板、样式、发音和图片。
+- **从 Anki 同步进度**：只读本机 Anki 数据，不改动 Anki；两边都学过的卡片以最近一次复习为准，可以反复同步。
+- **FSRS-5 记忆算法**：评分按钮上直接显示下次复习时间，每本词书单独设置目标记忆保持率。
+- **一套代码多端**：Rust 核心加 React 界面，桌面端和 iPhone 共用代码；GitHub Actions 自动打包 macOS 和 Windows 安装包并发布 Release。
 
 ## 功能
 
